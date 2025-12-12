@@ -36,7 +36,7 @@ jobs:
         run: |
           python read_stream.py
         env:
-          RTSP_URL: rtsp://716f898c7b71.entrypoint.cloud.wowza.com:1935/app-8F9K44lJ/304679fe_stream2
+          RTSP_URL: rtsp://admin:123456@lifecamera.ddns.net:554/profile1
       
       - name: Upload images as artifacts - Stream 1
         uses: actions/upload-artifact@v4
