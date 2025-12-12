@@ -8,8 +8,8 @@ import cv2
 import os
 from datetime import datetime
 
-# RTSP stream URL
-RTSP_URL = "rtsp://716f898c7b71.entrypoint.cloud.wowza.com:1935/app-8F9K44lJ/304679fe_stream2"
+# RTSP stream URL - can be overridden by environment variable
+RTSP_URL = os.getenv("RTSP_URL", "rtsp://716f898c7b71.entrypoint.cloud.wowza.com:1935/app-8F9K44lJ/304679fe_stream2")
 
 # Number of images to save
 NUM_IMAGES = 5
