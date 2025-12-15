@@ -6,6 +6,7 @@ Reads frames from an RTSP stream and saves a few images.
 
 import cv2
 import os
+import sys
 from datetime import datetime
 
 # RTSP stream URL - can be overridden by environment variable
@@ -27,7 +28,7 @@ def read_and_save_images():
     
     if not cap.isOpened():
         print("Error: Could not open RTSP stream")
-        return
+        sys.exit(1)
     
     print("Stream opened successfully. Reading frames...")
     
@@ -43,8 +44,8 @@ def read_and_save_images():
             ret, frame = cap.read()
             
             if not ret:
-                print(f"Warning: Could not read frame {frame_count}")
-                break
+                print(f"Error: Could not read frame {frame_count}")
+                sys.exit(1)
             
             frame_count += 1
             
@@ -59,15 +60,22 @@ def read_and_save_images():
                 # Small delay to ensure we get different frames
                 cv2.waitKey(100)
         
+        if saved_count < NUM_IMAGES:
+            print(f"Error: Only saved {saved_count}/{NUM_IMAGES} images")
+            sys.exit(1)
+        
         print(f"\nSuccessfully saved {saved_count} images to {OUTPUT_DIR}/")
         
     except KeyboardInterrupt:
         print("\nInterrupted by user")
+        sys.exit(1)
     except Exception as e:
         print(f"Error: {e}")
+        sys.exit(1)
     finally:
         cap.release()
         cv2.destroyAllWindows()
 
 if __name__ == "__main__":
     read_and_save_images()
+    sys.exit(0)

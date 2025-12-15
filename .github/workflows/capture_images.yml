@@ -34,6 +34,7 @@ jobs:
       
       - name: Run RTSP stream capture - Stream 1
         run: |
+          set -e
           python read_stream.py
         env:
           RTSP_URL: rtsp://admin:123456@lifecamera.ddns.net:554/profile1
@@ -71,6 +72,7 @@ jobs:
       
       - name: Run RTSP stream capture - Stream 2
         run: |
+          set -e
           python read_stream.py
         env:
           RTSP_URL: rtsp://716f898c7b71.entrypoint.cloud.wowza.com:1935/app-8F9K44lJ/304679fe_stream2
